@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Primary Health Care | Alma Ata · Philippines First · ELEMENTS Mnemonic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn i.fa-lock, .nav-btn i.fa-unlock-alt { width: 1.5rem; display: inline-block; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { phc: { light: '#dbeafe', DEFAULT: '#1e3a8a', dark: '#1e3a8a' } } } } }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile header -->
+    <div class="md:hidden bg-phc-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-hand-holding-heart mr-2"></i>Primary Health Care</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-phc-dark to-phc text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-hand-holding-heart mr-2"></i> Primary Health Care</h1>
+            <p class="text-sm text-slate-300 mt-1">Alma Ata · Philippines first · ELEMENTS mnemonic</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-phc-light text-phc-dark border-r-4 border-phc-dark"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Start</button></li>
+                <li><button onclick="showSection('almaata')" id="btn-almaata" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-flag-checkered w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Alma Ata Conference</button></li>
+                <li><button onclick="showSection('firstcountry')" id="btn-firstcountry" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-crown w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> First Country to adopt PHC</button></li>
+                <li><button onclick="showSection('elements')" id="btn-elements" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-cubes w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> 8 Elements (ELEMENTS mnemonic)</button></li>
+                <li><button onclick="showSection('principles')" id="btn-principles" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-list-check w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Principles & Cornerstones</button></li>
+                <li><button onclick="showSection('philippines')" id="btn-philippines" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-flag-usa w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHC in Philippines (LOI 949)</button></li>
+                <li><button onclick="showSection('phn_role')" id="btn-phn_role" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role in PHC</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 border-t mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Recap & Mnemonics</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-phc mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-phc"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 pointer-events-none"><div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div></button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-phc-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full">
+                    <div class="relative z-10">
+                        <div class="bg-white/10 inline-block p-4 rounded-full mb-6"><i class="fa-solid fa-stethoscope text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase">Alma Ata · 1978 · LOI 949</h3>
+                        <h1 class="text-4xl md:text-6xl font-black mb-6">Primary Health Care<br>“Health for All”</h1>
+                        <div class="bg-white/10 inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg">First country: Philippines (1979) · ELEMENTS mnemonic</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl text-lg flex items-center mx-auto">Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Alma Ata -->
+            <section id="almaata" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-flag-checkered text-phc mr-4"></i> Alma Ata Declaration (1978)</h2><div class="grid md:grid-cols-2 gap-6"><div><ul class="list-disc pl-5 space-y-2 text-slate-700"><li><span class="reveal-text">Date:</span> September 6‑12, 1978, Alma‑Ata, Kazakhstan (USSR).</li><li>Organized by <span class="reveal-text">WHO and UNICEF</span>.</li><li>Attended by 134 countries + NGOs.</li><li>Proclaimed PHC as the key to achieving <span class="reveal-text">“Health for All by the Year 2000”</span>.</li><li>Defined PHC as essential health care that is <strong>universally accessible, acceptable, participatory, and affordable</strong>.</li></ul></div><div><div class="bg-amber-50 p-4 rounded-xl"><p class="font-bold">Key outcomes:</p><ul class="list-disc pl-5"><li>Health is a fundamental human right.</li><li>Reduction of inequality in health status.</li><li>Community participation, intersectoral action, appropriate technology.</li><li>Global adoption of PHC as national strategy.</li></ul></div></div></div><button onclick="openQuiz('almaata')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">📜 Take Quiz (10 items) to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 2: First country -->
+            <section id="firstcountry" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-crown text-phc mr-4"></i> First Country to Adopt PHC Nationally</h2><div class="bg-green-50 p-5 rounded-xl"><p class="text-xl font-bold text-phc-dark">🇵🇭 The Philippines</p><p class="mt-2">Barely one year after Alma Ata, President Ferdinand Marcos issued <strong>Letter of Instruction (LOI) 949</strong> on <strong>October 19, 1979</strong>, declaring PHC as the national health strategy. The Philippines became the <span class="reveal-text">first country in the world</span> to adopt PHC as a national policy and implement it nationwide.</p><p class="mt-3"><strong>Theme of LOI 949:</strong> <span class="reveal-text">“Health in the Hands of the People by 2020”</span> – empowering communities, self‑reliance, Barangay Health Workers (BHWs).</p><p>This pioneering move set the stage for devolution (RA 7160) and Universal Health Care (RA 11223).</p></div><button onclick="openQuiz('firstcountry')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">🏆 Take Quiz (10 items) to Unlock</button></div></section>
+
+            <!-- SECTION 3: 8 Elements with ELEMENTS mnemonic -->
+            <section id="elements" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-cubes text-phc mr-4"></i> 8 Elements of PHC – “ELEMENTS” Mnemonic</h2><div class="grid md:grid-cols-2 gap-4"><div class="bg-phc-light p-4 rounded-xl"><p class="font-black text-lg">E - <span class="reveal-text">Environmental sanitation</span><br>L - <span class="reveal-text">Local disease control (Communicable diseases)</span><br>E - <span class="reveal-text">Expanded Immunization (EPI)</span><br>M - <span class="reveal-text">Maternal & Child Health + Family Planning</span><br>E - <span class="reveal-text">Education for Health</span><br>N - <span class="reveal-text">Nutrition (Adequate food)</span><br>T - <span class="reveal-text">Treatment of endemic diseases & Medical care</span><br>S - <span class="reveal-text">Supply of essential drugs</span></p></div><div><ul class="list-disc pl-5 space-y-1"><li>Safe water, waste disposal, healthy environment</li><li>TB, malaria, schistosomiasis, STI control, etc.</li><li>BCG, DPT, OPV, HepB, Measles, TT for pregnant women</li><li>Prenatal, delivery, postnatal care; breastfeeding; family planning</li><li>Health promotion, lifestyle change, patient teaching</li><li>Food security, micronutrients, breastfeeding, growth monitoring</li><li>First aid, emergency care, management of common illnesses, referral</li><li>Provision of generic medicines, ORS, antibiotics, vaccines</li></ul></div></div><div class="bg-amber-50 p-3 mt-4 rounded-lg text-center"><p class="font-bold">📢 Remember: <span class="text-phc text-xl">E L E M E N T S</span> = 8 letters for 8 essential components of Primary Health Care.</p></div><button onclick="openQuiz('elements')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">🧩 Take Quiz (10 items) to Unlock</button></div></section>
+
+            <!-- SECTION 4: Principles & Cornerstones -->
+            <section id="principles" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-list-check text-phc mr-4"></i> Core Principles & Four Cornerstones</h2><div class="grid md:grid-cols-2 gap-6"><div><p class="font-bold">Principles of PHC:</p><ul class="list-disc pl-5"><li>Universal accessibility</li><li>Community participation</li><li>Self‑reliance</li><li>Intersectoral coordination</li><li>Use of appropriate technology</li><li>Focus on prevention & promotion</li></ul></div><div><p class="font-bold">Four Cornerstones (Pillars):</p><ul class="list-disc pl-5"><li><span class="reveal-text">Active community participation</span></li><li><span class="reveal-text">Intra- & intersectoral linkages</span></li><li><span class="reveal-text">Appropriate technology</span></li><li><span class="reveal-text">Support mechanism</span> (logistics, training, funding)</li></ul></div></div><button onclick="openQuiz('principles')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">⚙️ Take Quiz (10 items) to Unlock</button></div></section>
+
+            <!-- SECTION 5: PHC in Philippines (LOI 949) -->
+            <section id="philippines" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-flag-usa text-phc mr-4"></i> PHC in the Philippines: LOI 949 & Beyond</h2><ul class="list-disc pl-5 space-y-2"><li>LOI 949 – signed October 19, 1979, by President Ferdinand Marcos.</li><li>Mandated DOH to design and implement community‑based health programs.</li><li><span class="reveal-text">“Health in the Hands of the People by 2020”</span> – guiding vision.</li><li>Led to creation of Barangay Health Workers (BHWs) and community health teams.</li><li>Strengthened role of Public Health Nurses, midwives, and BHWs as primary providers.</li><li>Later supported by devolution (RA 7160) and Universal Health Care Act (RA 11223).</li><li>Today, PHC is the foundation of Philippine Health Agenda and Primary Care Networks (PCNs).</li></ul><div class="bg-phc-light p-3 mt-4 rounded-lg"><p><strong>Legacy:</strong> The Philippines remains a global model for community‑based primary health care.</p></div><button onclick="openQuiz('philippines')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">🇵🇭 Take Quiz (10 items) to Unlock</button></div></section>
+
+            <!-- SECTION 6: PHN Role -->
+            <section id="phn_role" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-user-nurse text-phc mr-4"></i> Public Health Nurse Role in Primary Health Care</h2><ul class="list-disc pl-5 space-y-3"><li><strong>First contact care:</strong> Provides essential services at RHU/BHS – maternal, child, immunization, nutrition, family planning.</li><li><strong>Community organizer:</strong> Facilitates formation of health committees, BHW training, community assemblies.</li><li><strong>Health educator:</strong> Implements IEC programs on hygiene, disease prevention, healthy lifestyles.</li><li><strong>Supervisor & trainer:</strong> Trains midwives and BHWs on PHC principles, record keeping, basic protocols.</li><li><strong>Link to referral system:</strong> Ensures two‑way referral, follows up patients, coordinates with hospitals.</li><li><strong>Researcher & planner:</strong> Conducts community diagnosis, participates in Local Health Board planning.</li><li><strong>Advocate for appropriate technology:</strong> Promotes ORS, breastfeeding, herbal medicines, low‑cost sanitation.</li></ul><button onclick="openQuiz('phn_role')" class="mt-8 w-full bg-phc text-white font-black py-4 rounded-xl">🩺 Take Quiz (10 items) to Unlock</button></div></section>
+
+            <!-- MNEMONICS & RECAP -->
+            <section id="mnemonics" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-phc pb-3"><i class="fa-solid fa-brain text-phc mr-4"></i> Recap & Mnemonic Summary</h2><div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-phc-dark text-white"><tr><th class="p-2">Topic</th><th class="p-2">Mnemonic / Key</th><th class="p-2">Details</th></tr></thead><tbody><tr class="border-b"><td class="p-2">Alma Ata year</td><td class="text-phc font-black">1978</td><td class="reveal-text">International conference in USSR</td></tr><tr class="bg-slate-50"><td class="p-2">First country to adopt PHC</td><td class="text-phc font-black">Philippines (1979)</td><td class="reveal-text">LOI 949 – “Health in the Hands of the People”</td></tr><tr class="border-b"><td class="p-2">8 elements</td><td class="text-phc font-black">E L E M E N T S</td><td class="reveal-text">Enviro sanitation, Local CD, Expanded Immunization, MCH/FP, Education, Nutrition, Treatment/Medical care, Supply of essential drugs</td></tr><tr class="bg-slate-50"><td class="p-2">Four cornerstones</td><td class="text-phc font-black">C‑I‑A‑S</td><td class="reveal-text">Community participation, Intersectoral, Appropriate technology, Support mechanism</td></tr><tr class="border-b"><td class="p-2">Philippine legal basis</td><td class="text-phc font-black">LOI 949</td><td class="reveal-text">Issued 1979, still foundational</td></tr></tbody></table></div><button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl text-lg">🎓 Take Final 50-Item Exam</button></div></section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center"><i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i><h2 class="text-4xl font-black text-slate-800 mb-4">PHC Mastery Exam</h2><p class="text-lg text-slate-600 mb-8">50 comprehensive items covering all sections. 75% required to pass.</p><button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl text-xl">Start Final Exam</button></div></section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4"><div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto"><button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button><h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2><p class="text-slate-600 mb-6 border-b pb-4">Score ≥75% to unlock next section.</p><div id="quiz-questions-container" class="space-y-4"></div><button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-phc text-white font-bold py-4 rounded-xl">Submit Answers</button><div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div></div></div>
+
+    <script>
+        let unlockedSections = ['home'];
+        
+        // ---------- 10 QUESTIONS PER SECTION (COMPREHENSIVE) ----------
+        const quizzes = {
+            almaata: { title: "Alma Ata Declaration", next: "firstcountry", questions: [
+                { q: "In which year was the Alma Ata Declaration adopted?", options: ["1978", "1968", "1988", "1990"], ans: 0 },
+                { q: "Where was the Alma Ata conference held?", options: ["Kazakhstan (USSR)", "Geneva", "Manila", "New York"], ans: 0 },
+                { q: "Which two organizations jointly organized the conference?", options: ["WHO and UNICEF", "World Bank and IMF", "DOH and DILG", "Red Cross and UN"], ans: 0 },
+                { q: "The main slogan of Alma Ata was:", options: ["Health for All by the Year 2000", "Universal Health Care", "Primary Care Now", "Equity in Health"], ans: 0 },
+                { q: "Alma Ata defined PHC as:", options: ["Essential health care universally accessible, participatory, affordable", "Hospital-based specialty care", "Private health insurance", "Traditional medicine only"], ans: 0 },
+                { q: "How many countries participated in the Alma Ata conference?", options: ["134", "50", "100", "200"], ans: 0 },
+                { q: "The Alma Ata declaration emphasized that health is:", options: ["A fundamental human right", "A privilege", "Only for the rich", "Not a government responsibility"], ans: 0 },
+                { q: "Which of the following was NOT a key message of Alma Ata?", options: ["Profit‑driven health care", "Community participation", "Intersectoral action", "Appropriate technology"], ans: 0 },
+                { q: "The conference called for reduction of:", options: ["Inequality in health status", "Number of hospitals", "Health budgets", "Immunization coverage"], ans: 0 },
+                { q: "Alma Ata influenced the global adoption of:", options: ["PHC as national strategy", "Tertiary care only", "Private insurance", "Curative medicine"], ans: 0 }
+            ]},
+            firstcountry: { title: "First Country to Adopt PHC", next: "elements", questions: [
+                { q: "Which country was the first to adopt PHC as a national policy after Alma Ata?", options: ["Philippines", "China", "India", "Canada"], ans: 0 },
+                { q: "What legal document adopted PHC in the Philippines?", options: ["LOI 949", "RA 7160", "EO 102", "PD 856"], ans: 0 },
+                { q: "Who signed LOI 949?", options: ["President Ferdinand Marcos", "President Corazon Aquino", "President Fidel Ramos", "President Joseph Estrada"], ans: 0 },
+                { q: "When was LOI 949 issued?", options: ["October 19, 1979", "January 26, 2000", "June 7, 2002", "February 20, 1995"], ans: 0 },
+                { q: "What is the theme of LOI 949?", options: ["Health in the Hands of the People by 2020", "Universal Health Care Now", "Clean Air for All", "TB Elimination"], ans: 0 },
+                { q: "Which Philippine president signed LOI 949?", options: ["Ferdinand Marcos", "Corazon Aquino", "Fidel Ramos", "Rodrigo Duterte"], ans: 0 },
+                { q: "LOI 949 directed the DOH to focus on:", options: ["Community-based health programs", "Only hospital construction", "Privatization", "Foreign aid"], ans: 0 },
+                { q: "The Philippines adopted PHC only ____ after Alma Ata.", options: ["1 year", "5 years", "10 years", "2 months"], ans: 0 },
+                { q: "Which community health worker was strengthened by LOI 949?", options: ["Barangay Health Workers (BHWs)", "Specialist doctors", "Medical technologists", "Pharmacists"], ans: 0 },
+                { q: "LOI 949's vision of 'Health in the Hands of the People' means:", options: ["Community empowerment and self‑reliance", "Government control only", "Private sector dominance", "Foreign dependency"], ans: 0 }
+            ]},
+            elements: { title: "8 Elements (ELEMENTS Mnemonic)", next: "principles", questions: [
+                { q: "The mnemonic for the 8 elements of PHC is:", options: ["ELEMENTS", "PRIMARY", "HEALTH", "DOCTORS"], ans: 0 },
+                { q: "In the ELEMENTS mnemonic, the first E stands for:", options: ["Environmental sanitation", "Education", "Essential drugs", "Expanded immunization"], ans: 0 },
+                { q: "The letter L in ELEMENTS represents:", options: ["Local disease control (communicable diseases)", "Legislation", "Laboratory", "Lifestyle"], ans: 0 },
+                { q: "M in ELEMENTS stands for:", options: ["Maternal & Child Health plus Family Planning", "Medicine", "Malaria", "Mental health"], ans: 0 },
+                { q: "Which element refers to vaccination programs (BCG, DPT, etc.)?", options: ["E (Expanded Immunization)", "T (Treatment)", "N (Nutrition)", "S (Supply)"], ans: 0 },
+                { q: "N in ELEMENTS stands for:", options: ["Nutrition (adequate food)", "Nursing", "Neonatal care", "Noise control"], ans: 0 },
+                { q: "T in ELEMENTS includes:", options: ["Treatment of endemic diseases & medical care", "Tobacco control", "Transport", "Tetanus only"], ans: 0 },
+                { q: "S in ELEMENTS represents:", options: ["Supply of essential drugs", "Surgery", "Sanitation", "School health"], ans: 0 },
+                { q: "The letter E (second E) in ELEMENTS is:", options: ["Education for Health", "Environmental sanitation", "Economics", "Epidemiology"], ans: 0 },
+                { q: "How many letters are in the word ELEMENTS to represent PHC elements?", options: ["8", "7", "6", "9"], ans: 0 }
+            ]},
+            principles: { title: "Principles & Cornerstones", next: "philippines", questions: [
+                { q: "Which of the following is a core principle of PHC?", options: ["Community participation", "Profit maximization", "High-tech medicine", "Centralized control"], ans: 0 },
+                { q: "The four cornerstones (pillars) of PHC include all EXCEPT:", options: ["Expensive imported equipment", "Active community participation", "Appropriate technology", "Intersectoral linkages"], ans: 0 },
+                { q: "Appropriate technology means:", options: ["Low-cost, simple, culturally acceptable methods", "Most advanced equipment", "Foreign technology", "Expensive drugs"], ans: 0 },
+                { q: "Self-reliance in PHC emphasizes:", options: ["Community using local resources", "Dependence on foreign aid", "Only government action", "Private sector profit"], ans: 0 },
+                { q: "Intersectoral coordination refers to collaboration with:", options: ["Agriculture, education, housing, etc.", "Only health department", "Only private hospitals", "Only military"], ans: 0 },
+                { q: "Which cornerstone ensures that the community leads in problem solving?", options: ["Active community participation", "Support mechanism", "Appropriate technology", "Intersectoral linkages"], ans: 0 },
+                { q: "The pillar 'Support mechanism' includes:", options: ["Logistics, funding, training, supervision", "Only medicines", "Only vehicles", "Only buildings"], ans: 0 },
+                { q: "Which principle ensures that health care reaches every Filipino regardless of location?", options: ["Universal accessibility", "Self-reliance", "Intersectoral coordination", "Appropriate technology"], ans: 0 },
+                { q: "PHC focuses on which levels of prevention?", options: ["Promotion and prevention (primary)", "Only tertiary", "Only curative", "Only rehabilitation"], ans: 0 },
+                { q: "One of the four cornerstones is:", options: ["Support mechanism made available", "High technology", "Top‑down management", "Foreign assistance only"], ans: 0 }
+            ]},
+            philippines: { title: "PHC in the Philippines (LOI 949)", next: "phn_role", questions: [
+                { q: "LOI 949 was issued in which year?", options: ["1979", "1986", "1991", "2000"], ans: 0 },
+                { q: "The theme of LOI 949 is:", options: ["Health in the Hands of the People by 2020", "Health for All", "Universal Health Care", "Clean Government"], ans: 0 },
+                { q: "What was created under LOI 949 to bring PHC to grassroots?", options: ["Barangay Health Workers (BHWs)", "Tertiary hospitals", "Medical centers", "Specialty clinics"], ans: 0 },
+                { q: "LOI 949 instructed the DOH to:", options: ["Implement community-based health programs", "Close all RHUs", "Focus only on Manila", "Privatize hospitals"], ans: 0 },
+                { q: "Which later law devolved PHC implementation to LGUs?", options: ["RA 7160 (1991)", "RA 7875", "RA 11223", "RA 9003"], ans: 0 },
+                { q: "The Philippines became the first country to adopt PHC nationally in:", options: ["1979", "1978", "1980", "1990"], ans: 0 },
+                { q: "Under LOI 949, who were trained as community health volunteers?", options: ["BHWs", "Doctors", "Engineers", "Lawyers"], ans: 0 },
+                { q: "Today, PHC in the Philippines is the foundation of:", options: ["Primary Care Networks (PCNs) under UHC", "Only private health insurance", "Specialty hospitals", "Pharmaceutical manufacturing"], ans: 0 },
+                { q: "Which RA later adopted Universal Health Care building on PHC?", options: ["RA 11223", "RA 7160", "RA 1082", "RA 9173"], ans: 0 },
+                { q: "The Philippine model of PHC is known for:", options: ["Strong community participation and BHWs", "Centralized hospital care", "Expensive technology", "Foreign dependency"], ans: 0 }
+            ]},
+            phn_role: { title: "PHN Role in PHC", next: "mnemonics", questions: [
+                { q: "The PHN as a community organizer should:", options: ["Facilitate community participation", "Give orders only", "Work alone", "Ignore community input"], ans: 0 },
+                { q: "Which PHN activity directly supports appropriate technology?", options: ["Teaching ORS preparation", "Using only expensive imported drugs", "Referring all cases to tertiary", "Performing surgery"], ans: 0 },
+                { q: "The PHN trains BHWs. This is part of:", options: ["Human resource development for PHC", "Only curative care", "Research only", "Administration only"], ans: 0 },
+                { q: "As a referral coordinator, the PHN ensures:", options: ["Two-way referral and follow-up", "No referral", "Only upward referral", "No feedback"], ans: 0 },
+                { q: "Community diagnosis conducted by PHN supports which PHC strategy?", options: ["Community participation in planning", "Only reporting", "Only funding", "Only enforcement"], ans: 0 },
+                { q: "The PHN as a health educator should:", options: ["Use culturally appropriate IEC materials", "Use only English", "Avoid community input", "Focus only on curative care"], ans: 0 },
+                { q: "Which role makes the PHN a vital link between the community and the hospital?", options: ["Referral coordinator", "Only administrative clerk", "Only pharmacist", "Only security"], ans: 0 },
+                { q: "Under PHC, the PHN should view the community as:", options: ["An active partner", "A passive recipient", "A problem", "An obstacle"], ans: 0 },
+                { q: "The PHN participates in the Local Health Board as a:", options: ["Technical resource / member", "Chairperson", "Legal officer", "Budget officer"], ans: 0 },
+                { q: "One of the PHN's advocacy roles is to promote:", options: ["Low‑cost sanitation and herbal medicines", "Expensive imported drugs", "Unnecessary surgery", "Private insurance only"], ans: 0 }
+            ]}
+        };
+
+        // Build final 50-question exam (mix from all sections, ~8‑9 per section)
+        let finalQs = [];
+        for(let sec of ['almaata','firstcountry','elements','principles','philippines','phn_role']) {
+            finalQs = finalQs.concat(quizzes[sec].questions.slice(0,9));
+        }
+        while(finalQs.length < 50) finalQs.push(quizzes['almaata'].questions[0]);
+        quizzes['final_quiz'] = { title: "Final 50-Item Exam: Primary Health Care", next: null, questions: finalQs };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('almaata')) { unlockedSections.push('almaata'); updateSidebarUI(); } showSection('almaata'); }
+        function showSection(id) { if(!unlockedSections.includes(id) && id !== 'home') { alert("Complete the quiz at the bottom of the previous section to unlock."); return; } document.querySelectorAll('.content-section').forEach(el=>el.classList.add('hidden')); document.getElementById(id)?.classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(btn=>{btn.classList.remove('bg-phc-light','text-phc-dark','border-r-4','border-phc-dark'); btn.classList.add('text-slate-600');}); let active=document.getElementById('btn-'+id); if(active){active.classList.remove('text-slate-600');active.classList.add('bg-phc-light','text-phc-dark','border-r-4','border-phc-dark');} if(window.innerWidth<768)document.getElementById('sidebar').classList.add('hidden'); document.querySelector('main').scrollTop=0; }
+        function updateSidebarUI(){['home','almaata','firstcountry','elements','principles','philippines','phn_role','mnemonics','final_quiz_sec'].forEach(sec=>{let btn=document.getElementById('btn-'+sec);if(!btn)return;let lock=btn.querySelector('.fa-lock'),icon=btn.querySelector('.nav-icon');if(unlockedSections.includes(sec)||sec==='home'){btn.classList.remove('locked-section');if(lock)lock.classList.add('hidden');if(icon)icon.classList.remove('hidden');}else{btn.classList.add('locked-section');if(lock)lock.classList.remove('hidden');if(icon)icon.classList.add('hidden');}});}
+        let currentQuiz = null;
+        function openQuiz(sectionId) { currentQuiz=sectionId; let qd=quizzes[sectionId]; document.getElementById('quiz-title').innerText=qd.title; let container=document.getElementById('quiz-questions-container'); container.innerHTML=''; qd.questions.forEach((q,idx)=>{let html=`<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi)=>{html+=`<label class="flex items-center space-x-3 p-2 hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-phc"><span>${opt}</span></label>`;}); html+=`</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML+=html;}); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() { let qd=quizzes[currentQuiz]; let score=0; for(let i=0;i<qd.questions.length;i++){ let selected=document.querySelector(`input[name="q${i}"]:checked`); let correct=(selected&&parseInt(selected.value)===qd.questions[i].ans); if(correct) score++; let fbDiv=document.querySelector(`.feedback-${i}`); if(fbDiv){ let correctAns=qd.questions[i].options[qd.questions[i].ans]; if(correct){fbDiv.innerHTML='✔ Correct!';fbDiv.parentElement?.classList.add('quiz-feedback-correct');}else{let selectedText=selected?qd.questions[i].options[parseInt(selected.value)]:"No answer";fbDiv.innerHTML=`✘ Incorrect. Correct: ${correctAns}`;fbDiv.parentElement?.classList.add('quiz-feedback-wrong');}fbDiv.classList.remove('hidden');}} let percent=(score/qd.questions.length)*100; let btn=document.getElementById('quiz-submit-btn'); let resultDiv=document.getElementById('quiz-result-container'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden'); if(percent>=75){ if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-amber-500 text-5xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Excellent!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close</button>`; return; } if(qd.next && !unlockedSections.includes(qd.next)){ unlockedSections.push(qd.next); if(qd.next==='mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); } resultDiv.innerHTML=`<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`; } else { resultDiv.innerHTML=`<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed (Need 75%)</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`; } }
+        function toggleRecallMode(){ let active=!document.body.classList.contains('recall-mode'); let toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){document.body.classList.add('recall-mode');toggle.classList.add('bg-phc-dark');knob.classList.add('translate-x-6');}else{document.body.classList.remove('recall-mode');toggle.classList.remove('bg-phc-dark');knob.classList.remove('translate-x-6');} }
+        function toggleMobileMenu(){ let s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded',()=>{ updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){if(document.body.classList.contains('recall-mode'))this.classList.toggle('revealed');})); });
+    </script>
+</body>
+</html>
